@@ -8,6 +8,7 @@ Projet de validation formelle en Python (*From Zero to Model Checking*).
 - `z2mc/traversal/` : algorithmes de parcours et de recherche (`breadth_first_search`, `breadth_first_traversal`, `bfs_search`).
 - `z2mc/examples/` : modèles et cas d'étude (`Person`, `NBits`, `Hanoi`).
 - `tests/` : suite de tests unitaires (`unittest`).
+- `docs/decisions.md` : journal des choix d'architecture et clarifications client.
 
 ## Lancer les tests
 

@@ -1,11 +1,11 @@
 from collections import deque
 
-from z2mc.graphs.rooted_graph import RootedGraph
+from z2mc.graphs.rooted_graph import RootedGraphProtocol
 
 
 def breadth_first_search(rooted_graph, on_entry, opaque=None):
-    if not isinstance(rooted_graph, RootedGraph):
-        raise TypeError(f"Expected: RootedGraph. Got: {type(rooted_graph)}")
+    if not isinstance(rooted_graph, RootedGraphProtocol):
+        raise TypeError(f"Expected: RootedGraphProtocol. Got: {type(rooted_graph)}")
     if not callable(on_entry):
         raise TypeError(f"Expected: callable on_entry. Got: {type(on_entry)}")
 

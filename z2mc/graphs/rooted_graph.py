@@ -1,4 +1,12 @@
 from abc import ABC, abstractmethod
+from typing import Protocol, runtime_checkable
+
+
+@runtime_checkable
+class RootedGraphProtocol(Protocol):
+    def roots(self): ...
+
+    def neighbors(self, vertex): ...
 
 
 class RootedGraph(ABC):

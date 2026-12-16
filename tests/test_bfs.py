@@ -1,6 +1,6 @@
 import unittest
 
-from z2mc.graphs import DictionaryRootedGraph, EdgeListRootedGraph
+from z2mc.graphs import DictionaryRootedGraph, EdgeListRootedGraph, ParentTracer
 from z2mc.traversal import bfs_search, breadth_first_search, breadth_first_traversal
 
 
@@ -76,6 +76,22 @@ class TestBFS(unittest.TestCase):
         target, visited = bfs_search(self.graph1, lambda v: v == 1)
         self.assertEqual(target, 1)
         self.assertEqual(visited, set())
+
+    def test_duck_typed_graph_supported_by_bfs_and_tracer(self):
+        class DuckGraph:
+            def roots(self):
+                return [0]
+
+            def neighbors(self, vertex):
+                return [vertex + 1] if vertex < 3 else []
+
+        graph = DuckGraph()
+        self.assertEqual(breadth_first_traversal(graph), {0, 1, 2, 3})
+
+        tracer = ParentTracer(graph)
+        target, _ = bfs_search(tracer, lambda v: v == 3)
+        self.assertEqual(target, 3)
+        self.assertEqual(tracer.get_trace(3), [0, 1, 2, 3])
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
-from z2mc.graphs.rooted_graph import RootedGraph
+from z2mc.graphs.rooted_graph import RootedGraph, RootedGraphProtocol
 
 
 class ParentTracer(RootedGraph):
     def __init__(self, operand, parents=None):
-        if not isinstance(operand, RootedGraph):
-            raise TypeError(f"Expected: RootedGraph. Got: {type(operand)}")
+        if not isinstance(operand, RootedGraphProtocol):
+            raise TypeError(f"Expected: RootedGraphProtocol. Got: {type(operand)}")
         self.operand = operand
         self.parents = {} if parents is None else parents
 
