@@ -1,4 +1,7 @@
-from z2mc.graphs.rooted_graph import RootedGraph
+import sys
+
+from z2mc.graphs import RootedGraph
+from z2mc.traversal import bfs_search
 
 
 class NBits(RootedGraph):
@@ -16,3 +19,10 @@ class NBits(RootedGraph):
 
     def neighbors(self, configuration: int):
         return [configuration ^ (1 << i) for i in range(self.n)]
+
+
+if __name__ == "__main__":
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+    goal = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+    target, visited = bfs_search(NBits(n, [0]), lambda x: x == goal)
+    print(f"NBits({n}) -> cible {target} ({len(visited)} états dans K)")

@@ -1,7 +1,9 @@
 import unittest
 
-from z2mc.examples import Hanoi, HanoiConfig, NBits, Person
-from z2mc.graphs import DictionaryRootedGraph, EdgeListRootedGraph, ParentTracer
+from z2mc.examples.hanoi import Hanoi, HanoiConfig, solve_hanoi
+from z2mc.examples.nbits import NBits
+from z2mc.examples.person import Person
+from z2mc.graphs import DictionaryRootedGraph, EdgeListRootedGraph
 from z2mc.traversal import bfs_search, breadth_first_traversal
 
 
@@ -65,11 +67,8 @@ class TestExamples(unittest.TestCase):
         hanoi3 = Hanoi(3)
         self.assertEqual(len(breadth_first_traversal(hanoi3)), 3**3)
 
-        tracer = ParentTracer(hanoi3)
         goal = HanoiConfig(((), (), (3, 2, 1)))
-        target, _ = bfs_search(tracer, lambda c: c == goal)
-        trace = tracer.get_trace(target)
-        self.assertEqual(target, goal)
+        trace, _ = solve_hanoi(3)
         self.assertEqual(len(trace) - 1, 2**3 - 1)
         self.assertEqual(trace[0], HanoiConfig(((3, 2, 1), (), ())))
         self.assertEqual(trace[-1], goal)

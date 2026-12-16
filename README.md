@@ -15,3 +15,10 @@ Projet de validation formelle en Python (*From Zero to Model Checking*).
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+## Exécuter les exemples
+
+```bash
+python3 -m z2mc.examples.hanoi 3
+python3 -m z2mc.examples.nbits 10 5
+```

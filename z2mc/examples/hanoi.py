@@ -1,4 +1,7 @@
-from z2mc.graphs.rooted_graph import RootedGraph
+import sys
+
+from z2mc.graphs import ParentTracer, RootedGraph
+from z2mc.traversal import bfs_search
 
 
 class HanoiConfig:
@@ -40,3 +43,19 @@ class Hanoi(RootedGraph):
                             new_pegs[j] = dst_peg + (disk,)
                             targets.append(HanoiConfig(tuple(new_pegs)))
         return targets
+
+
+def solve_hanoi(n: int):
+    hanoi = Hanoi(n)
+    tracer = ParentTracer(hanoi)
+    goal = HanoiConfig(((), (), tuple(range(n, 0, -1))))
+    target, visited = bfs_search(tracer, lambda c: c == goal)
+    return tracer.get_trace(target), visited
+
+
+if __name__ == "__main__":
+    disks = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    trace, visited = solve_hanoi(disks)
+    print(f"Hanoi({disks}): {len(trace) - 1} coups ({len(visited)} états dans K)")
+    for step, config in enumerate(trace):
+        print(f"  {step}: {config}")
