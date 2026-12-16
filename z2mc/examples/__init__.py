@@ -1,4 +1,4 @@
-from .hanoi import Hanoi, HanoiConfig, ParentTracer
+from .hanoi import Hanoi, HanoiConfig
 from .nbits import NBits
 from .person import Person
 
@@ -7,5 +7,4 @@ __all__ = [
     "NBits",
     "HanoiConfig",
     "Hanoi",
-    "ParentTracer",
 ]
