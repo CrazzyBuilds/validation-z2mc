@@ -5,7 +5,7 @@ Projet de validation formelle en Python (*From Zero to Model Checking*).
 ## Structure du projet
 
 - `z2mc/graphs/` : interface `RootedGraph`, implémentations extensionnelles et décorateurs (`ParentTracer`).
-- `z2mc/traversal/` : algorithmes de parcours et de recherche (`bfs_search`, `breadth_first_traversal`).
+- `z2mc/traversal/` : algorithmes de parcours et de recherche (`breadth_first_search`, `breadth_first_traversal`, `bfs_search`).
 - `z2mc/examples/` : modèles et cas d'étude (`Person`, `NBits`, `Hanoi`).
 - `tests/` : suite de tests unitaires (`unittest`).
 

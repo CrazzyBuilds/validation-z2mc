@@ -42,7 +42,7 @@ class TestExamples(unittest.TestCase):
         nbits = NBits(10, [0])
         target, visited = bfs_search(nbits, lambda x: x == 5)
         self.assertEqual(target, 5)
-        self.assertIn(5, visited)
+        self.assertNotIn(5, visited)
         self.assertLess(len(visited), 1024)
 
     def test_bfs_search_nbits_not_found(self):

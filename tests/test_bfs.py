@@ -1,7 +1,7 @@
 import unittest
 
 from z2mc.graphs import DictionaryRootedGraph, EdgeListRootedGraph
-from z2mc.traversal import bfs_search, breadth_first_traversal
+from z2mc.traversal import bfs_search, breadth_first_search, breadth_first_traversal
 
 
 class TestBFS(unittest.TestCase):
@@ -34,6 +34,8 @@ class TestBFS(unittest.TestCase):
         with self.assertRaises(TypeError):
             breadth_first_traversal({1: [2]})
         with self.assertRaises(TypeError):
+            breadth_first_search(self.graph1, "not callable")
+        with self.assertRaises(TypeError):
             bfs_search(self.graph1, "not callable")
 
     def test_bfs_traversal_results(self):
@@ -48,10 +50,32 @@ class TestBFS(unittest.TestCase):
             breadth_first_traversal(self.graph3),
         )
 
+    def test_breadth_first_search_with_opaque_accumulator(self):
+        def collect_evens(vertex, evens):
+            if vertex % 2 == 0:
+                evens.append(vertex)
+            return False
+
+        evens, visited = breadth_first_search(self.graph1, collect_evens, [])
+        self.assertEqual(set(evens), {2, 4})
+        self.assertEqual(visited, {1, 2, 3, 4})
+
+    def test_breadth_first_search_early_termination_excludes_match_from_known(self):
+        def stop_on_two(vertex, state):
+            if vertex == 2:
+                state.append(vertex)
+                return True
+            return False
+
+        found, visited = breadth_first_search(self.graph1, stop_on_two, [])
+        self.assertEqual(found, [2])
+        self.assertNotIn(2, visited)
+        self.assertIn(1, visited)
+
     def test_bfs_search_matches_root_immediately(self):
         target, visited = bfs_search(self.graph1, lambda v: v == 1)
         self.assertEqual(target, 1)
-        self.assertEqual(visited, {1})
+        self.assertEqual(visited, set())
 
 
 if __name__ == "__main__":

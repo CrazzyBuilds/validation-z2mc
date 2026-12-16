@@ -3,11 +3,11 @@ from collections import deque
 from z2mc.graphs.rooted_graph import RootedGraph
 
 
-def bfs_search(rooted_graph, predicate=None):
+def breadth_first_search(rooted_graph, on_entry, opaque=None):
     if not isinstance(rooted_graph, RootedGraph):
         raise TypeError(f"Expected: RootedGraph. Got: {type(rooted_graph)}")
-    if predicate is not None and not callable(predicate):
-        raise TypeError(f"Expected: callable predicate. Got: {type(predicate)}")
+    if not callable(on_entry):
+        raise TypeError(f"Expected: callable on_entry. Got: {type(on_entry)}")
 
     initial = True
     known = set()
@@ -19,13 +19,28 @@ def bfs_search(rooted_graph, predicate=None):
         initial = False
         for vertex in neighbors:
             if vertex not in known:
+                terminate = on_entry(vertex, opaque)
+                if terminate:
+                    return (opaque, known)
                 known.add(vertex)
-                if predicate is not None and predicate(vertex):
-                    return (vertex, known)
                 frontier.append(vertex)
-    return (None, known)
+    return (opaque, known)
 
 
 def breadth_first_traversal(rooted_graph):
-    _, known = bfs_search(rooted_graph)
+    _, known = breadth_first_search(rooted_graph, lambda vertex, opaque: False)
     return known
+
+
+def bfs_search(rooted_graph, predicate):
+    if not callable(predicate):
+        raise TypeError(f"Expected: callable predicate. Got: {type(predicate)}")
+
+    def on_entry(vertex, state):
+        if predicate(vertex):
+            state["target"] = vertex
+            return True
+        return False
+
+    state, known = breadth_first_search(rooted_graph, on_entry, {"target": None})
+    return (state["target"], known)
