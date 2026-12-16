@@ -7,9 +7,9 @@ from .rooted_graph import (
 )
 
 __all__ = [
-    "RootedGraph",
-    "RootedGraphProtocol",
     "DictionaryRootedGraph",
     "EdgeListRootedGraph",
     "ParentTracer",
+    "RootedGraph",
+    "RootedGraphProtocol",
 ]

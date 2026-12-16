@@ -3,8 +3,8 @@ from .nbits import NBits
 from .person import Person
 
 __all__ = [
-    "Person",
-    "NBits",
-    "HanoiConfig",
     "Hanoi",
+    "HanoiConfig",
+    "NBits",
+    "Person",
 ]
